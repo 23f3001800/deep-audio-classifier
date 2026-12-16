@@ -163,10 +163,10 @@ CLIP_DURATION   = 10          # seconds
 BATCH_SIZE      = 8           # × accum_steps=4 → effective=32
 PHASE1_LR       = 3e-4
 PHASE2_LR       = 1e-4
-WEIGHT_DECAY    = 0.01
+WEIGHT_DECAY    = 0.80
 LABEL_SMOOTHING = 0.1
 GRAD_CLIP       = 1.0
-EARLY_STOPPING  = 5           # patience
+EARLY_STOPPING  = 5   and 7 for sometime        # patience
 ```
 
 ---
