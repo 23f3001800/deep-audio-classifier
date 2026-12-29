@@ -58,15 +58,15 @@ The loaded model contains 86,196,490 parameters. Weights SHA-256: `dc38dd0ebf342
 
 ## Training and reported validation
 
-The [project README](https://github.com/23f3001800/deep-audio-classifier/blob/bad6bf8a2986b1db4ea943ab7f74dfcfe7631887/README.md) describes fine-tuning from `MIT/ast-finetuned-audioset-10-10-0.4593` on stems from 1,000 songs across ten genres, with ESC-50 noise and stem-mixing augmentation. It describes a song-level validation holdout and two training phases: a frozen backbone followed by full fine-tuning with layer-wise learning-rate decay.
+The [training notebook log](https://github.com/23f3001800/deep-audio-classifier/blob/410e640/notebooks/dl-23f3001800-notebook-t12026.ipynb) records fine-tuning from `MIT/ast-finetuned-audioset-10-10-0.4593` on stems from 1,000 songs across ten genres, with ESC-50 noise and stem-mixing augmentation. It uses a song-level validation holdout (last 10 songs per genre) and two training phases: a frozen backbone for 5 epochs, then full fine-tuning with layer-wise learning-rate decay (0.80), stopped early at epoch 10 with the best checkpoint at epoch 3.
 
 | Result | Value | Evidence status |
 |---|---:|---|
-| Validation macro F1 | 0.8871 | Historical project report |
-| Validation accuracy | 0.8905 | Historical project report |
+| Validation macro F1 | 0.9116 | Historical training log; also in the Hub weights commit message |
+| Validation accuracy | Not available | Not logged for the best epoch |
 | Independent test macro F1 | Not available | No labelled independent test run verified |
 
-These numbers have not been independently reproduced for the pinned Hub revision. Different notebook versions use different split descriptions; an exact split manifest and checkpoint-to-run mapping are still needed. Subsequent fixes to the extracted training loop do not retroactively change this checkpoint or improve its reported score.
+This score has not been independently reproduced for the pinned Hub revision, and it is optimistic. Validation mixes had no added noise, so it does not show performance on noisy mashups. The checkpoint was selected on the same 100 validation songs, and the class weights were set from an earlier run's validation F1 on those songs. The split was not checked for shared artists or duplicate recordings. Earlier versions of this card quoted 0.8871 macro F1 and 0.8905 accuracy; that F1 came from an earlier AST run, not these weights. Subsequent fixes to the extracted training loop do not retroactively change this checkpoint or improve its reported score.
 
 ## Intended use and limitations
 
